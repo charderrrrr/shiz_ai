@@ -1,0 +1,318 @@
+@font-face {
+    font-family: 'Bold';
+    src: url('../font/Benzin-Bold.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Medium';
+    src: url('../font/Benzin-Bold.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Regular';
+    src: url('../font/Benzin-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background: rgb(20, 7, 7);
+    color: rgb(255, 255, 255);
+    font-family: 'Regular', Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+
+/* .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 50px;
+    width: 1400px;
+} */
+
+.logo {
+    margin-top: 18px;
+    position: relative;
+    display: inline-block;
+    font-size: 60px;
+    line-height: 0.6;
+}
+
+.logo h1 {
+    margin: 0;
+    padding: 0;
+    font-size: 60px;
+    font-weight: 600;
+}
+
+.logo h1:first-child {
+    position: relative;
+    color: #ffffff;
+    z-index: 4;
+}
+
+.logo .copy1 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: transparent;
+    -webkit-text-stroke: 0.7px rgba(173, 83, 83, 0.7);
+    transform: translateY(15px);
+    z-index: 3;
+}
+
+.logo .copy2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: transparent;
+    -webkit-text-stroke: 0.4px rgba(173, 83, 83, 0.4);
+    transform: translateY(30px);
+    z-index: 2;
+}
+
+.contacts-wrapper {
+    position: relative;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+.contacts-wrapper h2 {
+    font-size: 24px;
+    color: white;
+    padding: 10px 20px;
+}
+
+
+.dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 320px;
+    background: #2d2d2d;
+    border-radius: 5px;
+    margin-top: 10px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+.contacts-wrapper:hover .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.tg {
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+}
+
+.tg a {
+    text-decoration: none;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.tg a:last-child {
+    margin-bottom: 0;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.profile:hover {
+    background: #2b2323;
+    transform: translateX(5px);
+}
+
+.profile img {
+    width: 50px;
+    height: 50px;
+    background: #4d4d4d;
+    border-radius: 50%;
+    margin-right: 15px;
+    border: 2px solid rgba(173, 83, 83, 0.5);
+}
+
+.log h2 {
+    font-size: 18px;
+    margin: 0 0 5px 0;
+    padding: 0;
+    color: white;
+}
+
+.log p {
+    font-size: 14px;
+    color: #aaa;
+    margin: 0;
+}
+
+.nadpis {
+    font-family: 'Bold', Arial, sans-serif;
+    /* text-shadow: 5px 0px 70px rgb(173, 83, 83); */
+    margin-bottom: 20px;
+}
+
+.for_ramka {
+    border-radius: 20px 20px;
+    padding: 50px;
+    margin-top: 100px;
+    box-shadow: 0px 0px 80px rgb(173, 83, 83);
+}
+
+.forma {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;    
+}
+
+.floating-input {
+    position: relative;
+    height: 56px;
+}
+
+.floating-input input {
+    width: 350px;
+    padding: 20px 12px 6px;
+    border: 1px solid #ccc;
+    border-radius: 20px 20px;
+    font-size: 16px;
+    outline: none;
+    background-color: rgba(0, 0, 0, 0, 0);
+}
+
+.floating-input input:focus {
+    border-color: rgb(173, 83, 83);
+    border-width: 2px;
+}
+
+.floating-input label {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgb(20, 7, 7);
+    color: #999;
+    font-size: 16px;
+    padding: 0 4px;
+    pointer-events: none;
+    transition: all 0.15s ease-out;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+
+.floating-input input:focus+label,
+.floating-input input:not(:placeholder-shown)+label {
+    top: -15px;
+    transform: translateY(50%) scale(0.9);
+    color: rgb(173, 83, 83);
+}
+
+.floating-input input:not(:focus):not(:placeholder-shown)+label {
+    color: #999;
+}
+
+.floating-input input::placeholder {
+    opacity: 0;
+}
+
+.ch-b {
+    margin-left: -195px;
+    margin-top: -10px;
+}
+
+.ch-b-reg {
+    margin-left: 5px;
+    margin-top: -10px;
+    width: 350px;
+}
+
+input[type="checkbox"] {
+    accent-color: rgb(173, 83, 83);
+    background-color: #999;
+}
+
+.ch-b label {
+    color: #999;
+    font-size: 12px;
+    font-family: 'Regular', Arial, sans-serif;
+}
+
+.ch-b-reg label {
+    color: #999;
+    font-size: 12px;
+    font-family: 'Regular', Arial, sans-serif;
+}
+
+button {
+    background-color: rgb(173, 83, 83);
+    width: 350px;
+    height: 50px;
+    border: 1px solid rgb(173, 83, 83);
+    border-radius: 20px 20px;
+    font-size: 16px;
+    font-family: 'Bold', Arial, sans-serif;
+    box-shadow: 0px 0px 18px 2px rgb(173, 83, 83);
+    transition: all 0.3s ease-out;
+}
+
+.reg-b {
+    width: 350px;
+}
+
+button:hover {
+    background-color: rgb(158, 70, 70);
+    transition: all 0.3s ease-out;
+    cursor: pointer;
+}
+
+.for_ramka p {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+
+.for_ramka a {
+    color: rgb(173, 83, 83);
+    transition: all 0.3s ease-out;
+    cursor: pointer;
+}
+
+
+.for_ramka a:hover {
+    color: rgb(158, 70, 70);
+    transition: all 0.3s ease-out;
+    cursor: pointer;
+}
